@@ -303,12 +303,6 @@ body.view-project .hero, body.view-project section:not(.pj-page){display:none}
 .thumb:hover{transform:rotate(0) translateY(-4px);border-color:var(--blue)}
 .thumb img{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:560px){.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.budget{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
-.budget td{padding:9px 0;border-bottom:1.5px dashed var(--line);vertical-align:top}
-.budget td:last-child{text-align:right;font:400 20px/1.2 var(--hand);white-space:nowrap;padding-left:12px;color:var(--blue)}
-.budget tr:last-child td{border-bottom:0;font-weight:600}
-.budget tr:last-child td:last-child{font-size:24px}
-.budget td span{color:var(--muted);font-size:12.5px;display:block}
 dialog.viewer{border:0;padding:0;background:transparent;max-width:min(860px,94vw);width:100%;max-height:94vh}
 dialog.viewer::backdrop{background:rgba(20,30,70,.82)}
 .viewer-in{display:flex;flex-direction:column;gap:10px}
@@ -404,6 +398,12 @@ dialog.viewer::backdrop{background:rgba(20,30,70,.82)}
 .tool small{font-size:13px;color:var(--muted);line-height:1.45}
 @media (max-width:1000px){.tools{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.tools{grid-template-columns:1fr}}
+/* Project Lead has five role cards: 3 on top, 2 centred below */
+#project .roles{grid-template-columns:repeat(6,minmax(0,1fr))}
+#project .role{grid-column:span 2}
+#project .role:nth-child(4){grid-column:2 / span 2}
+@media (max-width:860px){#project .roles{grid-template-columns:1fr 1fr}#project .role,#project .role:nth-child(4){grid-column:auto}#project .role:nth-child(5){grid-column:1 / -1}}
+@media (max-width:540px){#project .roles{grid-template-columns:1fr}#project .role:nth-child(5){grid-column:auto}}
 /* section heads */
 .sec-head{position:relative}
 .sec-head .doodle{width:70px;height:70px}
@@ -748,11 +748,10 @@ dialog.viewer::backdrop{background:rgba(20,30,70,.82)}
       </div>
       <div class="roles">
         <div class="role"><span class="role-n">01</span><h3 data-i="rt1">Planning</h3><p data-i="rd1">Wrote the project proposal, set the goals, and built a full-day program from registration to closing.</p></div>
-        <div class="role"><span class="role-n">02</span><h3 data-i="rt2">Budgeting</h3><p data-i="rd2">Planned the budget for 66 people, covering meals, snacks and materials, and kept it within ฿10,910.</p></div>
-        <div class="role"><span class="role-n">03</span><h3 data-i="rt3">Activity design</h3><p data-i="rd3">Designed Ice Breaking, a club Vision Board and Human Bingo so new members could get to know each other.</p></div>
-        <div class="role"><span class="role-n">04</span><h3 data-i="rt4">Team management</h3><p data-i="rd4">Split the work across the team, gave each person a clear role, and kept everyone on schedule.</p></div>
-        <div class="role"><span class="role-n">05</span><h3 data-i="rt5">Coordination</h3><p data-i="rd5">Worked with faculty, staff and club teams so the venue, food and every detail were ready on time.</p></div>
-        <div class="role"><span class="role-n">06</span><h3 data-i="rt6">Event day</h3><p data-i="rd6">Ran the event on the day, solved problems as they came up, and closed with a recap and evaluation.</p></div>
+        <div class="role"><span class="role-n">02</span><h3 data-i="rt3">Activity design</h3><p data-i="rd3">Designed Ice Breaking, a club Vision Board and Human Bingo so new members could get to know each other.</p></div>
+        <div class="role"><span class="role-n">03</span><h3 data-i="rt4">Team management</h3><p data-i="rd4">Split the work across the team, gave each person a clear role, and kept everyone on schedule.</p></div>
+        <div class="role"><span class="role-n">04</span><h3 data-i="rt5">Coordination</h3><p data-i="rd5">Worked with faculty, staff and club teams so the venue, food and every detail were ready on time.</p></div>
+        <div class="role"><span class="role-n">05</span><h3 data-i="rt6">Event day</h3><p data-i="rd6">Ran the event on the day, solved problems as they came up, and closed with a recap and evaluation.</p></div>
       </div>
     </div>
 
@@ -967,7 +966,6 @@ var TH = {
   fblurb:"นักศึกษาบริหารธุรกิจ ม.ขอนแก่น · อีเวนต์ ทีม และคอนเทนต์",
   back:"กลับหน้าโปรไฟล์", crumb1:"ประสบการณ์",
   rt1:"วางแผนงาน", rd1:"เขียนแบบฟอร์มโครงการ ตั้งเป้าหมาย และวางกำหนดการทั้งวัน ตั้งแต่ลงทะเบียนจนปิดงาน",
-  rt2:"ทำงบประมาณ", rd2:"วางงบสำหรับผู้เข้าร่วม 66 คน ครอบคลุมค่าอาหาร อาหารว่าง และวัสดุอุปกรณ์ ภายในงบ 10,910 บาท",
   rt3:"ออกแบบกิจกรรม", rd3:"ออกแบบกิจกรรม Ice Breaking, Vision Board และ Human Bingo ให้สมาชิกใหม่ได้ทำความรู้จักกัน",
   rt4:"จัดการทีม", rd4:"แบ่งงานให้ทีม กำหนดหน้าที่ของแต่ละคนให้ชัด และคุมให้ทุกอย่างเป็นไปตามเวลา",
   rt5:"ประสานงาน", rd5:"ประสานกับอาจารย์ เจ้าหน้าที่ และฝ่ายต่าง ๆ ในชมรม ให้สถานที่ อาหาร และทุกรายละเอียดพร้อมทันเวลา",
@@ -982,17 +980,12 @@ var TH = {
   crumb2:"ประสบการณ์อื่น", jfeye:"Content Creator · ผลงาน", jfh:"2025 และ 2026 เล่าผ่านคลิปสั้น", jflede:"งาน Job Fair ประจำปีของคณะบริหารธุรกิจและการบัญชี ม.ขอนแก่น ฉันทำคลิปสั้นโปรโมตงานลง TikTok และ Instagram ของชมรม Next Gen Business Club ติดต่อกัน 2 ปี", jfrh:'สิ่งที่ฉันทำ<span class="it"> เบื้องหลังกล้อง</span>', jrt1:"คิดคอนเทนต์", jrd1:"วางแผนว่าจะโพสต์อะไรและเมื่อไร เริ่มจากคลิปโปรโมตก่อนงาน แล้วตามด้วยคลิปสัมภาษณ์นักศึกษาในงานว่าสนใจฝึกงานตำแหน่งไหน", jrt2:"ตัดต่อวิดีโอ", jrd2:"ตัดต่อฟุตเทจเป็นคลิปสั้น ใส่ชื่อคลิปและซับสำหรับ TikTok และ Instagram ของชมรม", jfwork:"ผลงานคอนเทนต์",
   pjeye:"Project Lead · ผลงาน", pjh:"ตั้งแต่เขียนโครงการถึงวันงาน",
   pjlede:"กิจกรรมต้อนรับที่แนะนำชมรม Next Gen Business Club ให้นักศึกษาใหม่ได้รู้จัก ฉันเป็นผู้รับผิดชอบโครงการ ดูแลตั้งแต่วางแผนจนจบกิจกรรมสุดท้าย",
-  fk1:"วันที่", fv1:"19 ก.ค. 2569", fs1:"วันเสาร์ · 13.00–20.00 น.",
-  fk2:"สถานที่", fv2:"เพียงฟ้า 3", fs2:"ห้องประชุม คณะบริหารธุรกิจและการบัญชี ม.ขอนแก่น",
-  fk3:"ผู้เข้าร่วม", fs3:"นักศึกษา 64 คน · อาจารย์/เจ้าหน้าที่ 2 คน",
-  fk4:"งบประมาณ", fv4:"10,910 บาท", fs4:"ค่าอาหาร อาหารว่าง และวัสดุอุปกรณ์",
   objh:"วัตถุประสงค์",
   objl:"<li>ให้สมาชิกใหม่เกิดความประทับใจ สนุกสนาน และผ่อนคลาย นำไปสู่ความสามัคคีและความสัมพันธ์อันดีระหว่างสมาชิกใหม่และสมาชิกเดิม</li><li>เสริมสร้างความสามัคคี และฝึกทำงานร่วมกับผู้อื่น</li><li>เสริมสร้างการทำงานเป็นทีม การจัดงาน และการทำงานร่วมกับหน่วยงานต่าง ๆ ของนักศึกษาคณะบริหารธุรกิจและการบัญชี</li>",
   al1:"พันธกิจที่ 1 ของคณะ", al2:"ยุทธศาสตร์ที่ 2 · Global Academic Excellence", al3:"PRIME · มุ่งมั่นมืออาชีพ", al4:"SDG 4 · การศึกษาที่มีคุณภาพ", al5:"เป้าหมายความพึงพอใจ 80%",
   schh:"กำหนดการ", sc1:"ลงทะเบียน", sc2:"พิธีเปิดกิจกรรม", sc4:"พักรับประทานอาหารว่าง", sc5:"แนะนำชมรมและความรู้พื้นฐานการเขียนโครงการ", sc6:"กิจกรรม Vision Board ของชมรม", sc8:"นำเสนอผล Vision Board และแลกเปลี่ยนความคิดเห็น", sc9:"รับประทานอาหารเย็น", sc10:"สรุปกิจกรรม ประชุมฝ่ายและพูดคุยกับเฮดกลุ่ม", sc11:"ประเมินผล / ปิดกิจกรรม",
   reeleye:"เบื้องหลัง · Instagram", reelh:'บรรยากาศการทำงาน<span class="it"> ในวันงาน</span>', reelgo:"ดูวิดีโอบน Instagram",
   formh:"แบบฟอร์มโครงการ", formc:"5 หน้า · ปีงบประมาณ 2569", formp:"แบบฟอร์มโครงการที่ยื่นต่อคณะในฐานะผู้รับผิดชอบโครงการ กดที่หน้าเพื่อเปิดอ่าน",
-  b1:"ค่าอาหาร<span>85 บาท × 66 คน</span>", b2:"ค่าอาหารว่าง<span>50 บาท × 66 คน</span>", b3:"ค่าวัสดุ อุปกรณ์ และอื่น ๆ", b4:"รวม (บาท)",
   loc:"ขอนแก่น ประเทศไทย", made:"ทำที่ขอนแก่น"
 };
 var COPY = {en:["Copy email","Copied","Selected — press Ctrl+C"], th:["คัดลอกอีเมล","คัดลอกแล้ว","เลือกข้อความแล้ว กด Ctrl+C"]};
